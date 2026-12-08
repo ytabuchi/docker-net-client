@@ -5,8 +5,8 @@
 
 Alpine client with below tools for network and sql operation to other docker containers.
 
-- ping, ipconfig
-- httpie, curl
+- ping, ifconfig, ip
+- curl
 - mysql-client
 - postgresql-client
 
@@ -23,34 +23,24 @@ For example, you can run some commands below in the container:
 ### publish http request to `httpbin.org`
 
 ```sh
-$ http httpbin.org/anything X-token:123
-
-HTTP/1.1 200 OK
-Access-Control-Allow-Credentials: true
-Access-Control-Allow-Origin: *
-Connection: keep-alive
-Content-Length: 408
-Content-Type: application/json
-Date: Thu, 24 Sep 2020 04:23:44 GMT
-Server: gunicorn/19.9.0
+$ curl -H "X-Token: 123" http://httpbin.org/anything
 
 {
-    "args": {},
-    "data": "",
-    "files": {},
-    "form": {},
-    "headers": {
-        "Accept": "*/*",
-        "Accept-Encoding": "gzip, deflate",
-        "Host": "httpbin.org",
-        "User-Agent": "HTTPie/0.9.8",
-        "X-Amzn-Trace-Id": "Root=X-XXXXXXXX-XXXXXXXXXXXXXXXXXXXXXXXX",
-        "X-Token": "123"
-    },
-    "json": null,
-    "method": "GET",
-    "origin": "XXX.XXX.XXX.XXX",
-    "url": "http://httpbin.org/anything"
+  "args": {},
+  "data": "",
+  "files": {},
+  "form": {},
+  "headers": {
+    "Accept": "*/*",
+    "Host": "httpbin.org",
+    "User-Agent": "curl/X.X.X",
+    "X-Amzn-Trace-Id": "Root=X-XXXXXXXX-XXXXXXXXXXXXXXXXXXXXXXXX",
+    "X-Token": "123"
+  },
+  "json": null,
+  "method": "GET",
+  "origin": "XXX.XXX.XXX.XXX",
+  "url": "http://httpbin.org/anything"
 }
 ```
 
